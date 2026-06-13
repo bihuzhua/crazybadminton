@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>整活羽毛球</title>
+<title>疯狂羽毛球</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; background: #f5f5f5; min-height: 100vh; }
@@ -91,13 +91,29 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .modal-close { display: block; width: 100%; background: #f5f5f5; border: none; border-radius: 12px; padding: 13px; font-size: 15px; color: #555; cursor: pointer; margin-top: 20px; }
 
 .empty-tip { text-align: center; padding: 20px; font-size: 14px; color: #bbb; }
+
+.howto { margin-top: 32px; border-radius: 16px; background: #fff; border: 1px solid #eee; overflow: hidden; }
+.howto-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.howto-toggle-left { display: flex; align-items: center; gap: 8px; }
+.howto-toggle-icon { font-size: 18px; }
+.howto-toggle-text { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+.howto-arrow { font-size: 13px; color: #bbb; transition: transform 0.25s; }
+.howto-arrow.open { transform: rotate(180deg); }
+.howto-body { display: none; padding: 0 20px 20px; border-top: 1px solid #f0f0f0; }
+.howto-body.open { display: block; }
+.howto-mode { margin-top: 18px; }
+.howto-mode-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.howto-mode-emoji { font-size: 18px; }
+.howto-mode-name { font-size: 14px; font-weight: 500; color: #1a1a1a; }
+.howto-mode-desc { font-size: 13px; color: #666; line-height: 1.75; }
+.howto-tip { margin-top: 18px; padding: 12px 14px; background: #f7f7f7; border-radius: 10px; font-size: 12px; color: #999; line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="header">
-    <span class="title">🏸 整活羽毛球</span>
-    <span class="subtitle">今天谁先崩</span>
+    <span class="title">🏸 法外狂徒的羽毛球日常</span>
+    <span class="subtitle">摧毁牛顿力学，魔改羽坛规则</span>
   </div>
 
   <div class="badges">
@@ -125,6 +141,39 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
     </div>
   </div>
 
+  <div class="howto">
+    <button class="howto-toggle" onclick="toggleHowto()">
+      <div class="howto-toggle-left">
+        <span class="howto-toggle-icon">🎮</span>
+        <span class="howto-toggle-text">推荐玩法</span>
+      </div>
+      <span class="howto-arrow" id="howtoArrow">▼</span>
+    </button>
+    <div class="howto-body" id="howtoBody">
+      <div class="howto-mode">
+        <div class="howto-mode-title">
+          <span class="howto-mode-emoji">⚔️</span>
+          <span class="howto-mode-name">单挑模式</span>
+        </div>
+        <div class="howto-mode-desc">两人各抽一张，带着自己的限制打一局。先赢11分的人赢，但赢家必须再抽一张下一局继续扛着，输家可以丢掉手里的牌重新抽。越赢越惨，越输越轻松，堪称最公平的不公平游戏。</div>
+      </div>
+      <div class="howto-mode">
+        <div class="howto-mode-title">
+          <span class="howto-mode-emoji">👥</span>
+          <span class="howto-mode-name">双打整活</span>
+        </div>
+        <div class="howto-mode-desc">四个人每人各抽一张，同队两张限制同时生效，叠加执行。抽到"原地坐化流"的队友旁边站着一个"芭蕾舞首席"，打出来的效果堪称人类羽毛球史上最抽象的双打组合。笑死算对方得分。</div>
+      </div>
+      <div class="howto-mode">
+        <div class="howto-mode-title">
+          <span class="howto-mode-emoji">📈</span>
+          <span class="howto-mode-name">层层加码</span>
+        </div>
+        <div class="howto-mode-desc">每人先各抽一张开打，每局结束后赢家不换牌，再额外抽一张新的叠加上去。限制越来越多，动作越来越奇葩。打到最后大概率两个人都不知道自己还能干什么，但就是停不下来。</div>
+      </div>
+    </div>
+  </div>
+
   <div class="history" id="histSection" style="display:none">
     <span class="hist-label">本场已抽</span>
     <div class="hist-scroll">
@@ -144,27 +193,23 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 <script>
 const CARDS = [
   { id:1, cat:'hand', catName:'手部限制', emoji:'🤚', name:'杨过模拟器', rule:'强制使用非惯用手！让你的废柴副手出来见见世面。一旦偷偷用了惯用手触拍，直接判"犯规被当场抓获"，对方白嫖1分。', type:'单双打均可', diff:3 },
-  { id:2, cat:'hand', catName:'手部限制', emoji:'🔄', name:'逼死强迫症', rule:'专治惯用手晚期患者！全场强制切换到"弱势手模式"。如果你能用这只手打出暴扣，你就是新一代"逆天改命人"。', type:'单双打均可', diff:4 },
-  { id:3, cat:'hand', catName:'手部限制', emoji:'🏏', name:'刺客信条柄击', rule:'拍面？那是凡人才用的东西。本局只准用窄窄的拍柄碰球。球砸在拍面上算你输，用柄顶球才是高端玩家的默剧艺术。', type:'单打推荐', diff:5 },
-  { id:4, cat:'hand', catName:'手部限制', emoji:'↩️', name:'正手达人退退退', rule:'剥夺你的正手抚摸权！全场只能用反手回击。敢偷偷用正手？对不起，你被裁判的眼神杀制裁了，直接失分。', type:'单打推荐', diff:4 },
-  { id:5, cat:'hand', catName:'手部限制', emoji:'🙃', name:'火炬接力手', rule:'把球拍倒过来握！拿着细的那头，用粗的握柄去锤球。画面太美不敢看，不知道的以为你在网前举火炬呢。', type:'单双打均可', diff:5 },
-  { id:6, cat:'hand', catName:'手部限制', emoji:'🤲', name:'一秒变排球', rule:'允许你化身二传手！每回合有且仅有一次机会，可以用手把球"托"一下再打。双打时用这招，你队友甚至以为你在作弊。', type:'双打推荐', diff:2 },
+  { id:3, cat:'hand', catName:'手部限制', emoji:'🏏', name:'刺客信条柄击', rule:'拍面？那是凡人才用的东西。本局只准用窄窄的拍柄碰球。球砸在拍面上算你输，用柄顶球才是高端玩家的艺术。', type:'单双打均可', diff:5 },
+  { id:4, cat:'hand', catName:'手部限制', emoji:'↩️', name:'反手仙人', rule:'剥夺你的正手抚摸权！全场只能用反手回击。敢偷偷用正手？对不起，你被裁判的眼神杀制裁了，直接失分。', type:'单打推荐', diff:4 },
+  { id:5, cat:'hand', catName:'手部限制', emoji:'🙃', name:'火炬接力手', rule:'把球拍倒过来握！拿着细的那头，用粗的握柄去锤球。画面太美不敢看。', type:'单双打均可', diff:5 },
   { id:7, cat:'shot', catName:'招式禁令', emoji:'🚫', name:'世界和平条约', rule:'严禁任何暴躁的杀球行为！谁扣杀谁就是破坏和平的罪人，直接给对手送分。全场请保持优雅的佛系对拉。', type:'单双打均可', diff:3 },
-  { id:8, cat:'shot', catName:'招式禁令', emoji:'🕊️', name:'格局放大点', rule:'严禁网前鬼祟轻吊！球必须像你回老家一样，坐长途飞机飞到对方后场才算合法。摸网前的小动作直接判刑。', type:'单双打均可', diff:2 },
-  { id:9, cat:'shot', catName:'招式禁令', emoji:'⛔', name:'恐高症现场', rule:'球网以上禁止高空飞行！不许打任何后场高远球，只能在网前平抽快打。让羽毛球在低空擦出火花吧！', type:'单打推荐', diff:3 },
-  { id:10, cat:'move', catName:'身体限制', emoji:'🌳', name:'原地坐化流', rule:'你的脚底下有胶水！接球时双脚挪动范围不能超过3步，出了这个隐形圈圈，你就是个美丽的雕像，此球作废。', type:'单打推荐', diff:3 },
-  { id:11, cat:'move', catName:'身体限制', emoji:'🌀', name:'芭蕾舞首席', rule:'接球前必须先原地完成一个华丽的360°自转！转不明白的容易当场脑血栓，打完这局你就是全场最优雅（晕眩）的仔。', type:'单打推荐', diff:4 },
-  { id:12, cat:'move', catName:'身体限制', emoji:'🦆', name:'疯狂的深蹲', rule:'拒绝站立！接球时必须保持半蹲或深蹲，膝盖敢直起来就判输。打完这局，明天的腿软会让你想起今天的快乐。', type:'单双打均可', diff:3 },
-  { id:13, cat:'move', catName:'身体限制', emoji:'🐌', name:'动物城闪电', rule:'所有移动和挥拍必须开启0.5倍速！禁止任何爆发力跑动。如果跑太快，对不起，你超速了，直接扣分。', type:'单打推荐', diff:3 },
-  { id:14, cat:'field', catName:'场地规则', emoji:'📐', name:'大城市蜗居图', rule:'拒绝远方！只能在自己前半区活动。后半区是神圣不可侵犯的领土，谁的脚沾到后半区线，直接被驱逐出境（出界）。', type:'双打推荐', diff:3 },
+  { id:8, cat:'shot', catName:'招式禁令', emoji:'🕊️', name:'格局放大点', rule:'严禁网前鬼祟轻吊！球必须像你回老家一样，坐长途飞机飞到对方中后场才算合法。打网前的小动作直接判刑。', type:'单双打均可', diff:2 },
+  { id:9, cat:'shot', catName:'招式禁令', emoji:'⛔', name:'恐高症现场', rule:'球球恐高高！球球不要上天天！禁用一生之敌高远球！', type:'单打推荐', diff:3 },
+  { id:10, cat:'move', catName:'身体限制', emoji:'🌳', name:'原地坐化流', rule:'你的脚底下有胶水！接发球时双脚禁止挪动，请做个美丽的花瓶！', type:'单打推荐', diff:3 },
+  { id:11, cat:'move', catName:'身体限制', emoji:'🌀', name:'芭蕾舞首席', rule:'接球后必须先原地完成一个华丽的360°自转！转不明白的容易当场脑血栓，打完这局你就是全场最优雅（晕眩）的仔。', type:'单打推荐', diff:4 },
+  { id:14, cat:'field', catName:'场地规则', emoji:'📐', name:'我们的三八线', rule:'只能在自己指定半区活动。另一个半区是队友神圣不可侵犯的领土。', type:'双打推荐', diff:3 },
   { id:15, cat:'field', catName:'场地规则', emoji:'✌️', name:'乒乓DNA觉醒', rule:'别一拍子打过去！每次球来，你必须在自己这边先颠一下（或和队友接力），完成"两连击"才能过网，否则算你手残。', type:'双打推荐', diff:4 },
-  { id:16, cat:'field', catName:'场地规则', emoji:'📏', name:'强迫症的救赎', rule:'正常的落点全不算分！只有球精准砸在边线上且对方没接到，才算得分。其他情况一律视为"我们在友好练习"。', type:'单打推荐', diff:4 },
-  { id:17, cat:'field', catName:'场地规则', emoji:'🪤', name:'拆迁办大队长', rule:'每赢一分，你就可以把球网往对面"强拆"挪动20厘米（上限1米）。让对方感受一下什么叫"生存空间被疯狂挤压"。', type:'双打推荐', diff:2 },
+  { id:16, cat:'field', catName:'场地规则', emoji:'📏', name:'强迫症的救赎', rule:'正常的落点全不算分！只有球精准砸在边线上且对方没接到，才算得分。', type:'单打推荐', diff:4 },
+  { id:17, cat:'field', catName:'场地规则', emoji:'🪤', name:'拆迁办大队长', rule:'打球时可手动调整球网高度。心有多大，球网就有多高。', type:'双打推荐', diff:2 },
   { id:18, cat:'power', catName:'增益反击', emoji:'2️⃣', name:'高风险理财', rule:'下一球开启疯狂对赌模式！赢了直接血赚2分，输了也当场倒扣2分。心脏不好的建议提前吃药。', type:'单双打均可', diff:1 },
-  { id:19, cat:'power', catName:'增益反击', emoji:'🧹', name:'信号不好啊喂', rule:'耍赖神卡！瞬间捂住耳朵，抵消对方身上当前挂载的全部恶心限制效果，立即生效，气死对方。', type:'单双打均可', diff:1 },
-  { id:20, cat:'power', catName:'增益反击', emoji:'🔀', name:'斗转星移大招', rule:'把我身上的痛苦转移给你！将你和对手当前的限制卡进行光速对调。让你尝尝我自己挖的坑！', type:'单双打均可', diff:1 },
-  { id:21, cat:'power', catName:'增益反击', emoji:'🆓', name:'法外狂徒张三', rule:'接下来3个球，你将无视任何阳间或阴间规则，彻底恢复正常打法。规矩？我就是规矩！', type:'单双打均可', diff:1 },
-  { id:22, cat:'power', catName:'增益反击', emoji:'🎯', name:'精准全村轰炸', rule:'（双打专属）指定对方某一个倒霉蛋，本轮所有球必须由他/她一个人接。另一个人只能在旁边疯狂鼓掌当拉拉队。', type:'双打专属', diff:2 },
+  { id:19, cat:'power', catName:'增益反击', emoji:'🧹', name:'信号不好啊喂', rule:'耍赖神卡！瞬间捂住耳朵，抵消自己身上当前挂载的全部限制效果，略略略。', type:'单双打均可', diff:1 },
+  { id:20, cat:'power', catName:'增益反击', emoji:'🔀', name:'斗转星移大招', rule:'把我身上的痛苦转移给你！将你和对手当前的限制卡进行光速对调。相信命运的安排！', type:'单双打均可', diff:1 },
+  { id:21, cat:'power', catName:'增益反击', emoji:'🆓', name:'法外狂徒张三', rule:'接下来3个球，你将无视任何阳间或阴间规则，彻底放飞。规矩？你就是规矩！', type:'单双打均可', diff:1 },
+  { id:22, cat:'power', catName:'增益反击', emoji:'🎯', name:'拯救全世界', rule:'指定对方一个人为超级英雄，本轮所有球必须由他/她一个人接。另一个人只能在旁边疯狂鼓掌当拉拉队。', type:'双打专属', diff:2 },
 ]
 
 const CATS = ['hand','shot','move','field','power']
@@ -273,6 +318,13 @@ function previewCard(id) {
 
 function closeModal() { document.getElementById('modalOverlay').classList.remove('open') }
 function closeModalOutside(e) { if(e.target === document.getElementById('modalOverlay')) closeModal() }
+
+function toggleHowto() {
+  const body = document.getElementById('howtoBody')
+  const arrow = document.getElementById('howtoArrow')
+  const open = body.classList.toggle('open')
+  arrow.classList.toggle('open', open)
+}
 
 resetDeck()
 </script>
