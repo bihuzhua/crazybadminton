@@ -19,7 +19,7 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .page.active { display: block; }
 
 /* ---------- 设置页 ---------- */
-.setup-section { margin-bottom: 30px; }
+.setup-section { margin-bottom: 26px; }
 .setup-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 12px; }
 .setup-label-num { font-size: 12px; color: #fff; background: #1a1a1a; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
@@ -40,29 +40,29 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .mode-name { font-size: 15px; font-weight: 500; color: #1a1a1a; }
 .mode-desc { font-size: 12.5px; color: #999; line-height: 1.6; padding-left: 32px; }
 
-.slider-wrap { margin-top: 14px; padding: 14px 16px; background: #fbfbfb; border: 1px solid #f0f0f0; border-radius: 12px; display: none; }
-.slider-wrap.show { display: block; }
-.slider-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.slider-title { font-size: 12.5px; color: #666; }
-.slider-val { font-size: 12px; color: #534AB7; font-weight: 500; }
-.slider-el { width: 100%; accent-color: #1a1a1a; }
-.slider-hint { font-size: 11px; color: #bbb; margin-top: 8px; line-height: 1.5; }
-
 .setup-count { text-align: center; font-size: 12.5px; color: #bbb; margin-bottom: 20px; }
 .setup-count b { color: #666; }
 
 .btn-start { display: block; width: 100%; background: #1a1a1a; color: #fff; font-size: 16px; font-weight: 500; padding: 15px; border-radius: 999px; border: none; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
 .btn-start:active { opacity: 0.8; transform: scale(0.98); }
-.btn-start:disabled { background: #ddd; cursor: not-allowed; }
+
+/* ---------- 玩法推荐展示（首页优化版） ---------- */
+.howto-card-grid { display: flex; flex-direction: column; gap: 8px; }
+.howto-mini-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+.hmc-icon { font-size: 20px; flex-shrink: 0; line-height: 1.2; }
+.hmc-title { font-size: 13.5px; font-weight: 500; color: #1a1a1a; margin-bottom: 2px; }
+.hmc-desc { font-size: 12px; color: #777; line-height: 1.5; }
 
 /* ---------- 抽卡页 ---------- */
 .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .back-link { font-size: 13px; color: #999; background: none; border: none; cursor: pointer; padding: 6px 0; }
+.top-right-tools { display: flex; align-items: center; gap: 8px; }
 .setup-summary { font-size: 12px; color: #bbb; }
+.btn-help-icon { font-size: 12px; color: #666; background: #fff; border: 1px solid #ddd; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 
 .imbalance-banner { background: linear-gradient(135deg, #FFF1F1, #FFE0E0); border: 1px solid #FFD2D2; border-radius: 14px; padding: 12px 16px; margin-bottom: 20px; text-align: center; font-size: 13px; color: #B4413A; line-height: 1.6; }
 
-.badges { display: flex; justify-content: center; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.badges { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
 .badge { font-size: 12px; color: #888; background: #fff; border: 1px solid #eee; border-radius: 999px; padding: 4px 14px; }
 .badge-hi { color: #534AB7; background: #EEEDFE; border-color: #CECBF6; }
 
@@ -101,21 +101,22 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .cf-name { font-size: 22px; font-weight: 500; color: #1a1a1a; line-height: 1.25; }
 
 .cf-mid { flex: 1; padding: 0 22px 14px; }
-.cf-rule { display: block; font-size: 14px; color: #333; line-height: 1.75; background: rgba(255,255,255,0.55); padding: 14px 16px; border-radius: 12px; height: 100%; }
+.cf-rule { display: block; font-size: 14.5px; color: #222; line-height: 1.7; background: rgba(255,255,255,0.65); padding: 16px; border-radius: 12px; height: 100%; font-weight: 400; }
+.cf-rule b { color: #000; font-weight: 600; }
 
 .combo-roles { display: flex; flex-direction: column; gap: 6px; height: 100%; }
-.combo-role { background: rgba(255,255,255,0.6); border-radius: 12px; padding: 10px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.combo-role-tag { font-size: 10.5px; font-weight: 600; color: #7A1F70; background: rgba(255,255,255,0.7); border-radius: 999px; padding: 2px 9px; width: fit-content; }
-.combo-role-text { font-size: 12.5px; color: #333; line-height: 1.55; }
+.combo-role { background: rgba(255,255,255,0.65); border-radius: 12px; padding: 10px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.combo-role-tag { font-size: 10.5px; font-weight: 600; color: #7A1F70; background: rgba(255,255,255,0.85); border-radius: 999px; padding: 2px 9px; width: fit-content; }
+.combo-role-text { font-size: 13px; color: #222; line-height: 1.5; }
 .combo-plus { text-align: center; font-size: 11px; color: #C583BE; margin: -2px 0; }
 
 .cf-bot { padding: 12px 22px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0,0,0,0.07); }
-.cf-type { font-size: 12px; color: #999; }
+.cf-type { font-size: 12px; color: #888; }
 .cf-diff { font-size: 12px; letter-spacing: 1px; }
 .diff-hand { color: #185FA5; } .diff-shot { color: #993556; } .diff-move { color: #3B6D11; } .diff-field { color: #854F0B; } .diff-power { color: #534AB7; }
 .diff-combo { color: #A32A94; }
 
-.btns { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 36px; }
+.btns { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 30px; }
 .btn-main { background: #1a1a1a; color: #fff; font-size: 16px; font-weight: 500; padding: 14px 52px; border-radius: 999px; border: none; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
 .btn-main:active { opacity: 0.8; transform: scale(0.97); }
 .btn-row2 { display: flex; gap: 10px; }
@@ -128,10 +129,11 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .hist-row { display: flex; gap: 10px; padding: 2px 0; width: max-content; }
 .hchip { display: flex; flex-direction: column; padding: 10px 16px; border-radius: 12px; border: 1px solid #eee; min-width: 120px; cursor: pointer; transition: opacity 0.15s; }
 .hchip:active { opacity: 0.7; }
-.hc-hand { background: #E6F1FB; } .hc-shot { background: #FBEAF0; } .hc-move { background: #EAF3DE; } .hc-field { background: #FAEEDA; } .hc-power { background: #EEEDFE; }
+.hc-hand { background: #E6F1FB; } .hc-shot { background: #FBEAF0; } .hc-move { background: #EAF3DE; } .hc-field { background: #FAEEDA; } .hc-power { background: #EEEDFE; } .hc-combo { background: #FDEBFA; }
 .hchip-name { font-size: 13px; font-weight: 500; color: #333; margin-bottom: 3px; }
 .hchip-cat { font-size: 11px; color: #999; }
 
+/* ---------- 弹窗 ---------- */
 .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.45); display: flex; align-items: flex-end; z-index: 100; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .modal-overlay.open { opacity: 1; pointer-events: auto; }
 .modal { background: #fff; border-radius: 20px 20px 0 0; width: 100%; max-height: 80vh; overflow-y: auto; padding: 24px 20px 40px; transform: translateY(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1); }
@@ -148,22 +150,6 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 .modal-close { display: block; width: 100%; background: #f5f5f5; border: none; border-radius: 12px; padding: 13px; font-size: 15px; color: #555; cursor: pointer; margin-top: 20px; }
 
 .empty-tip { text-align: center; padding: 20px; font-size: 14px; color: #bbb; }
-
-.howto { margin-top: 32px; border-radius: 16px; background: #fff; border: 1px solid #eee; overflow: hidden; }
-.howto-toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.howto-toggle-left { display: flex; align-items: center; gap: 8px; }
-.howto-toggle-icon { font-size: 18px; }
-.howto-toggle-text { font-size: 15px; font-weight: 500; color: #1a1a1a; }
-.howto-arrow { font-size: 13px; color: #bbb; transition: transform 0.25s; }
-.howto-arrow.open { transform: rotate(180deg); }
-.howto-body { display: none; padding: 0 20px 20px; border-top: 1px solid #f0f0f0; }
-.howto-body.open { display: block; }
-.howto-mode { margin-top: 18px; }
-.howto-mode-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.howto-mode-emoji { font-size: 18px; }
-.howto-mode-name { font-size: 14px; font-weight: 500; color: #1a1a1a; }
-.howto-mode-desc { font-size: 13px; color: #666; line-height: 1.75; }
-.howto-tip { margin-top: 18px; padding: 12px 14px; background: #f7f7f7; border-radius: 10px; font-size: 12px; color: #999; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -196,15 +182,42 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
       <div class="setup-label"><span class="setup-label-num">2</span>今天想怎么整？</div>
       <div class="mode-stack">
         <div class="mode-card sel" data-mode="fair" onclick="selectMode('fair')">
-          <div class="mode-top"><span class="mode-emoji">🎉</span><span class="mode-name">水平差不多，就是图一乐</span></div>
+          <div class="mode-top"><span class="mode-emoji">🎉</span><span class="mode-name">水平差不多，图一乐</span></div>
           <div class="mode-desc">双方轮流抽卡，一起整活，谁抽到抽象卡都好笑，输赢不重要。</div>
         </div>
         <div class="mode-card" data-mode="imbalance" onclick="selectMode('imbalance')">
           <div class="mode-top"><span class="mode-emoji">🏆</span><span class="mode-name">队里有位深藏不露的大神</span></div>
-          <div class="mode-desc">让大神单独接受挑战、边抽卡边carry，其他人尽情正常发挥——这才是真正的公平局。</div>
+          <div class="mode-desc">大神单独抽卡接受挑战，其他人正常发挥——这才是真正的公平局。</div>
         </div>
       </div>
+    </div>
 
+    <!-- 玩法推荐提前至设置页底部，提高曝光和易读性 -->
+    <div class="setup-section">
+      <div class="setup-label"><span class="setup-label-num">3</span>推荐整活规则</div>
+      <div class="howto-card-grid">
+        <div class="howto-mini-card">
+          <span class="hmc-icon">⚔️</span>
+          <div>
+            <div class="hmc-title">1v1 越赢越惨模式</div>
+            <div class="hmc-desc">赢家保留原卡并加抽一张，输家可丢弃旧卡重新抽。越赢限制越多！</div>
+          </div>
+        </div>
+        <div class="howto-mini-card">
+          <span class="hmc-icon">👯</span>
+          <div>
+            <div class="hmc-title">双打抽象羁绊</div>
+            <div class="hmc-desc">每人各抽一张，同队两张限制同时生效。抽到“原地扎根”+“极速旋转”效果拔群。</div>
+          </div>
+        </div>
+        <div class="howto-mini-card">
+          <span class="hmc-icon">🏆</span>
+          <div>
+            <div class="hmc-title">大神强行平平衡</div>
+            <div class="hmc-desc">大神每赢得一局就叠一张挑战卡，直到双方打成平手为止。</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="setup-count">本次卡池共 <b id="poolCount">–</b> 张可抽</div>
@@ -216,7 +229,10 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
   <div class="page" id="pageDraw">
     <div class="top-bar">
       <button class="back-link" onclick="goBackToSetup()">← 重新设置</button>
-      <span class="setup-summary" id="setupSummary"></span>
+      <div class="top-right-tools">
+        <span class="setup-summary" id="setupSummary"></span>
+        <button class="btn-help-icon" onclick="openHelpModal()">❓ 玩法</button>
+      </div>
     </div>
 
     <div class="imbalance-banner" id="imbalanceBanner" style="display:none">
@@ -248,46 +264,6 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
       </div>
     </div>
 
-    <div class="howto">
-      <button class="howto-toggle" onclick="toggleHowto()">
-        <div class="howto-toggle-left">
-          <span class="howto-toggle-icon">🎮</span>
-          <span class="howto-toggle-text">推荐玩法</span>
-        </div>
-        <span class="howto-arrow" id="howtoArrow">▼</span>
-      </button>
-      <div class="howto-body" id="howtoBody">
-        <div class="howto-mode">
-          <div class="howto-mode-title">
-            <span class="howto-mode-emoji">⚔️</span>
-            <span class="howto-mode-name">单挑模式</span>
-          </div>
-          <div class="howto-mode-desc">两人各抽一张，带着自己的限制打一局。先赢11分的人赢，但赢家必须再抽一张下一局继续扛着，输家可以丢掉手里的牌重新抽。越赢越惨，越输越轻松，堪称最公平的不公平游戏。</div>
-        </div>
-        <div class="howto-mode">
-          <div class="howto-mode-title">
-            <span class="howto-mode-emoji">👥</span>
-            <span class="howto-mode-name">双打整活</span>
-          </div>
-          <div class="howto-mode-desc">四个人每人各抽一张，同队两张限制同时生效，叠加执行。抽到"原地坐化流"的队友旁边站着一个"芭蕾舞首席"，打出来的效果堪称人类羽毛球史上最抽象的双打组合。笑死算对方得分。</div>
-        </div>
-        <div class="howto-mode">
-          <div class="howto-mode-title">
-            <span class="howto-mode-emoji">📈</span>
-            <span class="howto-mode-name">层层加码</span>
-          </div>
-          <div class="howto-mode-desc">每人先各抽一张开打，每局结束后赢家不换牌，再额外抽一张新的叠加上去。限制越来越多，动作越来越奇葩。打到最后大概率两个人都不知道自己还能干什么，但就是停不下来。</div>
-        </div>
-        <div class="howto-mode">
-          <div class="howto-mode-title">
-            <span class="howto-mode-emoji">🏆</span>
-            <span class="howto-mode-name">大神挑战模式</span>
-          </div>
-          <div class="howto-mode-desc">实力差距大的时候用。大神每局开打前抽一张挑战卡，赢一局就再叠一张，直到打成势均力敌为止。其他人全程正常发挥，不背任何负担。</div>
-        </div>
-      </div>
-    </div>
-
     <div class="history" id="histSection" style="display:none">
       <span class="hist-label">本场已抽</span>
       <div class="hist-scroll">
@@ -298,6 +274,7 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
 
 </div>
 
+<!-- 卡池查看弹窗 -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
   <div class="modal" id="modal">
     <div class="modal-title" id="modalTitle">全部卡</div>
@@ -306,45 +283,47 @@ body { font-family: -apple-system, PingFang SC, Helvetica Neue, sans-serif; back
   </div>
 </div>
 
+<!-- 玩法帮助弹窗 -->
+<div class="modal-overlay" id="helpModalOverlay" onclick="closeHelpModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">🎮 推荐玩法细则</div>
+    <div style="font-size:13.5px; color:#444; line-height:1.7;">
+      <p style="margin-bottom:12px;"><b>1. 胜者加码（越赢越惨）：</b><br>两人各抽一张开打，先赢11分者获胜。胜者保留原卡并加抽一张下一局继续扛着；输家可以丢弃旧卡重新抽。越赢限制越多！</p>
+      <p style="margin-bottom:12px;"><b>2. 双打组合拳：</b><br>4人每人各抽一张，同队两张限制叠加执行。笑死算对方得分。</p>
+      <p><b>3. 大神让子模式：</b><br>大神每赢一局就叠一张挑战卡，其他人全程正常发挥，直到比分逼近！</p>
+    </div>
+    <button class="modal-close" onclick="closeHelpModal()">知道了</button>
+  </div>
+</div>
+
 <script>
+// 优化后的极简爆梗卡牌文案
 const ALL_CARDS = [
-  { id:1, cat:'hand', catName:'手部限制', emoji:'🤚', name:'杨过模拟器', rule:'全场只能用非惯用手打球，用了惯用手就送对手1分。', type:'both', diff:3 },
-  { id:3, cat:'hand', catName:'手部限制', emoji:'🏏', name:'刺客信条柄击', rule:'只能用球拍手柄那头击球，拍面碰到球算你失误。', type:'both', diff:5 },
-  { id:4, cat:'hand', catName:'手部限制', emoji:'↩️', name:'反手仙人', rule:'全场只能用反手回球，用了正手直接送对手1分。', type:'single', diff:4 },
-  { id:5, cat:'hand', catName:'手部限制', emoji:'🙃', name:'火炬接力手', rule:'把球拍倒过来握，用粗的握柄那头打球。', type:'both', diff:5 },
-  { id:6, cat:'hand', catName:'手部限制', emoji:'🪣', name:'桶装战士', rule:'放下球拍，找一筒装羽毛球的塑料球桶，全程用它代替球拍打球。', type:'both', diff:5 },
-  { id:31, cat:'hand', catName:'手部限制', emoji:'🤹', name:'左右互搏', rule:'每一拍都要换手接球，连续两拍用同一只手算犯规，送对手1分。', type:'both', diff:5 },
-  { id:7, cat:'shot', catName:'招式禁令', emoji:'🚫', name:'世界和平条约', rule:'本局禁止扣杀，谁杀球就送对手1分，全场保持优雅对拉。', type:'both', diff:3 },
-  { id:8, cat:'shot', catName:'招式禁令', emoji:'🕊️', name:'格局放大点', rule:'禁止网前小球，每一拍都要打到对方中后场才算数。', type:'both', diff:2 },
-  { id:9, cat:'shot', catName:'招式禁令', emoji:'⛔', name:'恐高症现场', rule:'本局禁用高远球，球飞得比头顶还高就算你失误。', type:'single', diff:3 },
-  { id:32, cat:'shot', catName:'招式禁令', emoji:'👑', name:'凡尔赛发球', rule:'发球前先夸自己一句（比如"这球稳了"），不夸不能发球。', type:'both', diff:2 },
-  { id:10, cat:'move', catName:'身体限制', emoji:'🌳', name:'原地坐化流', rule:'接发球时双脚不能挪动，站定了再打。', type:'single', diff:3 },
-  { id:11, cat:'move', catName:'身体限制', emoji:'🌀', name:'芭蕾舞首席', rule:'每次接完球，原地转一圈360°再准备下一拍。', type:'single', diff:4 },
-  { id:12, cat:'move', catName:'身体限制', emoji:'🪑', name:'太师椅选手', rule:'全程坐在椅子上打球，屁股离开椅子算犯规。', type:'both', diff:5 },
-  { id:33, cat:'move', catName:'身体限制', emoji:'🧸', name:'抱枕护体', rule:'非持拍手要一直抱着一个抱枕或玩偶，掉了捡起来接着打。', type:'both', diff:3 },
-  { id:34, cat:'move', catName:'身体限制', emoji:'🐧', name:'企鹅漫步', rule:'双脚间距全程不能超过一脚宽，像企鹅一样小步挪动。', type:'single', diff:4 },
-  { id:14, cat:'field', catName:'场地规则', emoji:'📐', name:'我们的三八线', rule:'双打时只能在自己那半边场地活动，另一半留给队友。', type:'double', diff:3 },
-  { id:15, cat:'field', catName:'场地规则', emoji:'✌️', name:'乒乓DNA觉醒', rule:'球来了先自己颠一下（或和队友接力），凑够两次触球才能打过网。', type:'double', diff:4 },
-  { id:16, cat:'field', catName:'场地规则', emoji:'📏', name:'强迫症的救赎', rule:'只有球精准落在边线上才算得分，其他落点都不算。', type:'single', diff:4 },
-  { id:17, cat:'field', catName:'场地规则', emoji:'🪤', name:'拆迁办大队长', rule:'打球时可以随时调整球网高度，想多高就多高。', type:'double', diff:2 },
-  { id:35, cat:'field', catName:'场地规则', emoji:'🎾', name:'一球两制', rule:'借用网球规则：球过网后要先落地弹一下，你才能击球，凌空打算违例。', type:'both', diff:4 },
-  { id:18, cat:'power', catName:'增益反击', emoji:'2️⃣', name:'高风险理财', rule:'下一球加倍下注：赢了多得2分，输了倒扣2分。', type:'both', diff:1 },
-  { id:19, cat:'power', catName:'增益反击', emoji:'🧹', name:'信号不好啊喂', rule:'捂住耳朵，瞬间解除你身上当前的所有限制卡。', type:'both', diff:1 },
-  { id:20, cat:'power', catName:'增益反击', emoji:'🔀', name:'斗转星移大招', rule:'把你和对手当前的限制卡互相对调。', type:'both', diff:1 },
-  { id:21, cat:'power', catName:'增益反击', emoji:'🆓', name:'法外狂徒张三', rule:'接下来3个球，你不受任何限制卡约束，随便打。', type:'both', diff:1 },
-  { id:36, cat:'power', catName:'增益反击', emoji:'⏸️', name:'时光暂停', rule:'喊一声"暂停"，任意一张限制卡对你失效1个球，仅限用一次。', type:'both', diff:1 },
-  { id:22, cat:'power', catName:'增益反击', emoji:'🎯', name:'拯救全世界', rule:'指定队友一人，本轮所有来球都由他接，你在旁边加油就行。', type:'double', diff:2 },
-  { id:23, cat:'combo', catName:'双打组合', emoji:'👯', name:'忘年之交', rule:'队员A · 稳重派：只能推挡，拍子不能举过肩｜队员B · 前场新秀：只能待在近网区域，不能退到底线', type:'double', diff:3 },
-  { id:24, cat:'combo', catName:'双打组合', emoji:'🤐', name:'沉默是金', rule:'队员A · 安静担当：全程不能说话或喊"我的"，只能用手势沟通｜队员B · 播报担当：每一球来之前要喊出预判落点，喊错送分', type:'double', diff:3 },
-  { id:25, cat:'combo', catName:'双打组合', emoji:'🦵', name:'一心二用', rule:'队员A · 独腿模式：全程单腿站立移动和击球｜队员B · 闭眼一瞬：接发球那一刻先闭眼半秒再睁眼击球', type:'double', diff:4 },
-  { id:26, cat:'combo', catName:'双打组合', emoji:'🎖️', name:'分工明确', rule:'队员A · 场边指挥：不能碰球，只能站在场边喊话指挥｜队员B · 全场主力：本方所有来球都由你一个人接', type:'double', diff:5 },
-  { id:27, cat:'combo', catName:'双打组合', emoji:'👣', name:'心有灵犀', rule:'队员A · 跟随者：全程跟在队友1米以内，不能超到前面｜队员B · 领路人：始终走在队友前面，不能被反超', type:'double', diff:3 },
-  { id:28, cat:'combo', catName:'双打组合', emoji:'🎬', name:'冰火两重天', rule:'队员A · 快节奏：每次击完球要立刻小跑回中场就位｜队员B · 慢镜头：所有挥拍动作都要刻意放慢', type:'double', diff:3 },
-  { id:29, cat:'combo', catName:'双打组合', emoji:'🤾', name:'表里如一', rule:'队员A · 正手专精：全场只能用正手击球｜队员B · 反手专精：全场只能用反手击球', type:'double', diff:4 },
-  { id:30, cat:'combo', catName:'双打组合', emoji:'🕸️', name:'上下分明', rule:'队员A · 前场担当：只能在前场活动，不能后退过中线｜队员B · 后场担当：只能在后场活动，不能前扑上网', type:'double', diff:3 },
-  { id:37, cat:'combo', catName:'双打组合', emoji:'🔗', name:'锁链兄弟', rule:'队员A · 绳索一端：手腕用毛巾和队友轻轻绑在一起｜队员B · 绳索另一端：同样被绑住，两人移动要互相配合', type:'double', diff:4 },
-  { id:38, cat:'combo', catName:'双打组合', emoji:'🔄', name:'轮流上场', rule:'队员A · 奇数棒：只能负责第1、3、5…次触球｜队员B · 偶数棒：只能负责第2、4、6…次触球，抢拍算犯规送分', type:'double', diff:4 },
-  { id:39, cat:'combo', catName:'双打组合', emoji:'🤝', name:'接力过网', rule:'队员A · 第一棒：每次来球先由你碰一下（不用过网）｜队员B · 第二棒：接着由你把球打过网，不能一人处理完整颗球', type:'double', diff:4 },
+  { id:1, cat:'hand', catName:'手部限制', emoji:'🤚', name:'杨过模拟器', rule:'全程使用<b>非惯用手击球</b>！误用惯用手直接送对手1分。', type:'both', diff:3 },
+  { id:3, cat:'hand', catName:'手部限制', emoji:'🏏', name:'刺客信条柄击', rule:'严禁拍面触球！<b>只能用球拍手柄底部</b>把球捣回去。', type:'both', diff:5 },
+  { id:4, cat:'hand', catName:'手部限制', emoji:'↩️', name:'反手仙人', rule:'全场<b>只能用反手回球</b>，正手出击失分。', type:'single', diff:4 },
+  { id:6, cat:'hand', catName:'手部限制', emoji:'🪣', name:'桶装战士', rule:'<b>丢掉球拍</b>！全程用装羽毛球的<b>空圆桶</b>接球。', type:'both', diff:5 },
+  { id:31, cat:'hand', catName:'手部限制', emoji:'🤹', name:'左右互搏', rule:'<b>一拍一换手</b>！连续用同一只手击球算犯规送分。', type:'both', diff:5 },
+  { id:7, cat:'shot', catName:'招式禁令', emoji:'🚫', name:'世界和平条约', rule:'<b>严禁杀球</b>！杀球直接送对手1分，请优雅对拉。', type:'both', diff:3 },
+  { id:8, cat:'shot', catName:'招式禁令', emoji:'🕊️', name:'格局放大点', rule:'<b>禁止放网</b>！所有回球必须落入对手中后场。', type:'both', diff:2 },
+  { id:9, cat:'shot', catName:'招式禁令', emoji:'⛔', name:'恐高症现场', rule:'<b>禁止高远球</b>！球轨迹高于头顶算犯规失误。', type:'single', diff:3 },
+  { id:32, cat:'shot', catName:'招式禁令', emoji:'👑', name:'凡尔赛发球', rule:'<b>发球前必须大声自夸</b>（如“看我这记无敌发球”），不夸不得发球！', type:'both', diff:2 },
+  { id:10, cat:'move', catName:'身体限制', emoji:'🌳', name:'原地扎根流', rule:'<b>双脚扎根</b>！接发球瞬间双脚严禁挪动或起跳。', type:'single', diff:3 },
+  { id:12, cat:'move', catName:'身体限制', emoji:'🪑', name:'太师椅选手', rule:'<b>全程坐在椅子上打球</b>！屁股离椅直接算失误。', type:'both', diff:5 },
+  { id:33, cat:'move', catName:'身体限制', emoji:'🧸', name:'羽球护体', rule:'<b>非持拍手须持有三颗羽毛球</b>，中途掉落需立刻捡起。', type:'both', diff:3 },
+  { id:14, cat:'field', catName:'场地规则', emoji:'📐', name:'我们的三八线', rule:'<b>左右严格半场封锁</b>，严禁踩入队友场地半步。', type:'double', diff:3 },
+  { id:15, cat:'field', catName:'场地规则', emoji:'✌️', name:'乒乓DNA觉醒', rule:'<b>必须二次弹拍</b>！球过网前需本方连续触球2次才算合规。', type:'double', diff:4 },
+  { id:16, cat:'field', catName:'场地规则', emoji:'📏', name:'强迫症的救赎', rule:'<b>压线才算分</b>！球必须接触边界白线，落线内/线外均不算分。', type:'single', diff:4 },
+  { id:17, cat:'field', catName:'场地规则', emoji:'🪤', name:'拆迁办大队长', rule:'死球间隙<b>可自由调整球网高度</b>（如拉高或压低）。', type:'double', diff:2 },
+  { id:22, cat:'power', catName:'增益反击', emoji:'🎯', name:'拯救全世界', rule:'<b>挂机加油</b>：指定队友接管本局所有来球，你只需负责加油。', type:'double', diff:2 },
+  { id:23, cat:'combo', catName:'双打组合', emoji:'👯', name:'忘年之交', rule:'队员A：只能推挡/拍子不过肩 ｜ 队员B：只能在后场活动', type:'double', diff:3 },
+  { id:25, cat:'combo', catName:'双打组合', emoji:'🦵', name:'一心二用', rule:'队员A：全程金鸡独立单脚跳 ｜ 队员B：对方击球瞬间必须闭眼半秒', type:'double', diff:4 },
+  { id:26, cat:'combo', catName:'双打组合', emoji:'🎖️', name:'分工明确', rule:'队员A：场边口头指挥不许进场 ｜ 队员B：一打二全场承包', type:'double', diff:5 },
+  { id:27, cat:'combo', catName:'双打组合', emoji:'👣', name:'心有灵犀', rule:'队员A：全程贴身跟随在B身后1米内 ｜ 队员B：必须保持领跑不可被反超', type:'double', diff:3 },
+  { id:29, cat:'combo', catName:'双打组合', emoji:'🤾', name:'表里如一', rule:'队员A：全场禁用反手 ｜ 队员B：全场禁用正手', type:'double', diff:4 },
+  { id:30, cat:'combo', catName:'双打组合', emoji:'🕸️', name:'上下分明', rule:'队员A：站死前场不可过中线 ｜ 队员B：站死后场不可进前场', type:'double', diff:3 },
+  { id:38, cat:'combo', catName:'双打组合', emoji:'🔄', name:'轮流上场', rule:'队员A负责第1、3、5拍 ｜ 队员B负责第2、4、6拍（抢拍送分）', type:'double', diff:4 },
+  { id:39, cat:'combo', catName:'双打组合', emoji:'🤝', name:'接力过网', rule:'队员A先垫球 ｜ 队员B接力打过网（严禁单人直接回球过网）', type:'double', diff:4 },
 ]
 
 const CAT_ORDER = ['hand','shot','move','field','power','combo']
@@ -396,7 +375,7 @@ function startGame() {
   document.getElementById('pageDraw').classList.add('active')
 
   const matchText = matchType === 'single' ? '单打' : '双打'
-  const modeText = gameMode === 'fair' ? '水平差不多 · 图一乐' : '大神挑战模式'
+  const modeText = gameMode === 'fair' ? '水平相当' : '大神挑战'
   document.getElementById('setupSummary').textContent = `${matchText} · ${modeText}`
   document.getElementById('imbalanceBanner').style.display = gameMode === 'imbalance' ? 'block' : 'none'
   document.querySelector('.btn-main').textContent = gameMode === 'imbalance' ? '🎲 给大神加个挑战' : '🎲 抽一张！'
@@ -466,12 +445,12 @@ function renderMid(card) {
     return `
       <div class="combo-roles">
         <div class="combo-role">
-          <span class="combo-role-tag">${tagA}</span>
+          <span class="combo-role-tag">${tagA || '队员A'}</span>
           <span class="combo-role-text">${textA}</span>
         </div>
         <div class="combo-plus">➕</div>
         <div class="combo-role">
-          <span class="combo-role-tag">${tagB}</span>
+          <span class="combo-role-tag">${tagB || '队员B'}</span>
           <span class="combo-role-text">${textB}</span>
         </div>
       </div>
@@ -537,12 +516,10 @@ function previewCard(id) {
 function closeModal() { document.getElementById('modalOverlay').classList.remove('open') }
 function closeModalOutside(e) { if(e.target === document.getElementById('modalOverlay')) closeModal() }
 
-function toggleHowto() {
-  const body = document.getElementById('howtoBody')
-  const arrow = document.getElementById('howtoArrow')
-  const open = body.classList.toggle('open')
-  arrow.classList.toggle('open', open)
-}
+// 帮助弹窗逻辑
+function openHelpModal() { document.getElementById('helpModalOverlay').classList.add('open') }
+function closeHelpModal() { document.getElementById('helpModalOverlay').classList.remove('open') }
+function closeHelpModalOutside(e) { if(e.target === document.getElementById('helpModalOverlay')) closeHelpModal() }
 
 // 初始化设置页数字
 refreshPoolCount()
